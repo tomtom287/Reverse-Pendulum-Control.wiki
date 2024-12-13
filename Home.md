@@ -6,7 +6,8 @@ This project implements the reverse pendulum problem on an FPGA, displaying the 
 
 Background
 
-The system dynamics are modeled through two coupled differential equations, defining the angular acceleration and the linear acceleration of the entire pendulum/horizontal plate assembly. initially, all variables are set to 0 in the INITIALIZE state, except for the initial angular position. the FPGA and the pendulum_problem module computes these values iteratively to simulate the pendulum's motion.
+The system dynamics are modeled through two coupled differential equations, defining the angular acceleration and the linear acceleration of the entire pendulum/horizontal plate assembly. initially, all variables are set to 0 in the INITIALIZE state, except for the initial angular position. the FPGA and the pendulum_problem module computes these values iteratively to simulate the pendulum's motion. To solve for angular velocity, it adds the current value of acceleration multiplied by a delta time (0.1 seconds) added to the previous value of velocity.  A similar algorithm was used to solve for angular position, linear velocity and linear position. 
+
 
 Design 
 
@@ -14,10 +15,13 @@ The pendulum_problem module there is a Finite State Machine to start the pendulu
 
 Initially the VGA display an upright pendulum. This is hard coded into the display and within the vga_driver_memory_2 module. Each pixel is modified based on the output (both theta and linear position) from the pendulum_problem module.  
 
-
+Video Demo 
+This is a video of the Pendulum going through one iteration of the control (essentially 0.1 second after the pendulum moves) 
+// picture 
+You can achieve this by turning on the switches from SW[0] to SW[4] and choose your degree displacement clockwise from the original pendulum in binary (1010, 0001 etc.). Press KEY[1], then hold KEY[3], and press KEY[1] again. When you release from KEY[3], the pendulum will displace counter clockwise to the try and level the pendulum. The limitation of this project is that it can only display the first iteration of the pendulum's movement. 
 
 Conclusion
-
+This FPGA-based reverse pendulum simulation is not complete, however it does effectively represent the dynamics of the pendulum's motion. The pendulum_problem module is driven by a finite state machine that performs the physics calculations for each iteration (0.1 second real time if the pendulum were moving in real life). Despite challenges with fixed point representation in hardware as well as some bugs figuring out the iteration through states, the system successfully demonstrates the dynamics of a controlled reverse pendulum (even if be only 0.1 seconds after you start the controller).
 
 
 
