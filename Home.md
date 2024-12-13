@@ -28,6 +28,7 @@ https://youtube.com/shorts/WjqUBG4PCcw?feature=share
 You can achieve this by turning on the switches from SW[0] to SW[4] and choose your degree displacement clockwise from the original pendulum in binary (1010, 0001 etc.). Press KEY[1], then hold KEY[3], and press KEY[1] again. When you release from KEY[3], the pendulum will displace counter clockwise to the try and level the pendulum. The limitation of this project is that it can only display the first iteration of the pendulum's movement. 
 
 Conclusion
+
 This FPGA-based reverse pendulum simulation is not complete, however it does effectively represent the dynamics of the pendulum's motion. The pendulum_problem module is driven by a finite state machine that performs the physics calculations for each iteration (0.1 second real time if the pendulum were moving in real life). Despite challenges with fixed point representation in hardware as well as some bugs figuring out the iteration through states, the system successfully demonstrates the dynamics of a controlled reverse pendulum (even if be only 0.1 seconds after you start the controller).
 
 
